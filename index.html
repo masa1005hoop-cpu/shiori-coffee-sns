@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>栞珈琲 — Instagram運用サンプル ｜ Bloom Works</title>
+<style>
+  :root{
+    --bg:#f6f1ea; --ink:#3a322b; --sub:#8a7d6e; --line:#e7ddd0;
+    --card:#fffdf9; --accent:#a9743f; --accent2:#c9a06a; --deep:#2c2420;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.8;
+    -webkit-font-smoothing:antialiased; padding:0 0 60px;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  img{display:block}
+  /* header */
+  .top{padding:56px 20px 40px;text-align:center;border-bottom:1px solid var(--line)}
+  .tag{display:inline-block;font-size:11px;letter-spacing:.28em;color:var(--sub);
+    border:1px solid var(--line);border-radius:100px;padding:6px 16px;margin-bottom:22px}
+  .top h1{font-size:26px;font-weight:600;letter-spacing:.08em;margin-bottom:10px}
+  .top p{color:var(--sub);font-size:14px;letter-spacing:.04em}
+  .brand{margin-top:18px;font-size:12px;letter-spacing:.2em;color:var(--accent)}
+  /* section */
+  section{padding:48px 0}
+  .eyebrow{font-size:11px;letter-spacing:.28em;color:var(--accent);margin-bottom:12px;text-align:center}
+  .h2{font-size:20px;font-weight:600;text-align:center;letter-spacing:.05em;margin-bottom:34px}
+  /* before after */
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .ba .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .ba .lbl{font-size:12px;letter-spacing:.2em;margin-bottom:14px;font-weight:600}
+  .ba .before .lbl{color:#b06a5b}
+  .ba .after .lbl{color:var(--accent)}
+  .ba ul{list-style:none;font-size:13.5px;color:var(--ink)}
+  .ba li{padding:7px 0 7px 20px;position:relative;border-bottom:1px dashed var(--line)}
+  .ba li:last-child{border-bottom:0}
+  .ba li::before{content:"";position:absolute;left:2px;top:15px;width:7px;height:7px;border-radius:50%}
+  .ba .before li::before{background:#d8b3a9}
+  .ba .after li::before{background:var(--accent2)}
+  /* phone */
+  .phone{max-width:390px;margin:0 auto;background:#fff;border:1px solid var(--line);
+    border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(60,45,30,.35)}
+  .ig-top{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #f0eae1}
+  .ig-top .name{font-weight:700;font-size:14px;letter-spacing:.03em}
+  .ig-top .dot{margin-left:auto;color:#c7bcae;letter-spacing:.15em}
+  .profile{padding:18px 16px 14px}
+  .prow{display:flex;align-items:center;gap:18px}
+  .avatar{width:74px;height:74px;border-radius:50%;flex:none;overflow:hidden;
+    border:2px solid #fff;box-shadow:0 0 0 2px #e7d9c4}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .stats{display:flex;gap:20px;text-align:center}
+  .stats b{display:block;font-size:15px}
+  .stats span{font-size:11px;color:var(--sub)}
+  .bio{padding:12px 2px 0;font-size:13px}
+  .bio .bn{font-weight:700}
+  .bio .muted{color:var(--sub)}
+  .bio .link{color:var(--accent);font-weight:600}
+  .hl{display:flex;gap:14px;padding:14px 16px 4px}
+  .hl .h{text-align:center;font-size:10px;color:var(--sub);width:56px}
+  .hl .c{width:56px;height:56px;border-radius:50%;background:#f3ece0;border:1px solid #e7ddd0;
+    display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:4px}
+  /* grid */
+  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;background:#efe7db;border-top:1px solid #f0eae1}
+  .cell{aspect-ratio:1;position:relative;overflow:hidden}
+  .cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cell small{position:absolute;left:8px;top:8px;z-index:2;font-size:9px;letter-spacing:.08em;color:#fff;
+    background:rgba(0,0,0,.32);padding:2px 7px;border-radius:100px}
+  /* posts */
+  .posts{margin-top:46px;display:grid;gap:22px}
+  .post{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .photo{position:relative;height:300px;overflow:hidden}
+  .photo img{width:100%;height:100%;object-fit:cover}
+  .photo .ov{position:absolute;left:14px;top:14px;z-index:2;font-size:10px;letter-spacing:.18em;
+    background:rgba(255,255,255,.88);color:var(--deep);padding:4px 12px;border-radius:100px}
+  .pbody{padding:16px 18px 20px}
+  .pbody .cap{font-size:13.5px;white-space:pre-line;color:var(--ink)}
+  .pbody .tags{margin-top:12px;font-size:12px;color:var(--accent);letter-spacing:.02em}
+  .pbody .aim{margin-top:12px;font-size:11.5px;color:var(--sub);border-top:1px dashed var(--line);padding-top:10px}
+  .note{text-align:center;color:var(--sub);font-size:11.5px;margin-top:40px;letter-spacing:.04em;line-height:1.9}
+  @media(max-width:680px){.ba{grid-template-columns:1fr}.top h1{font-size:22px}}
+</style>
+</head>
+<body>
+  <div class="top">
+    <span class="tag">SNS OPERATION — SAMPLE</span>
+    <h1>栞珈琲 ｜ Instagram運用サンプル</h1>
+    <p>自家焙煎珈琲と、本のある喫茶（架空）</p>
+    <div class="brand">Bloom Works ― 咲かせる、を、形に。</div>
+  </div>
+
+  <div class="wrap">
+    <!-- before / after -->
+    <section>
+      <div class="eyebrow">DIAGNOSIS</div>
+      <div class="h2">現状の課題 → 改善の方針</div>
+      <div class="ba">
+        <div class="box before">
+          <div class="lbl">BEFORE ― 伸びない状態</div>
+          <ul>
+            <li>写真の明るさ・構図がバラバラで雑多に見える</li>
+            <li>プロフィールが店名だけ。行く理由・行き方が不明</li>
+            <li>投稿が「本日営業」など業務連絡中心</li>
+            <li>ハッシュタグが無い or 人気タグだけで埋もれる</li>
+            <li>ストーリーズ未活用でリピート接点が弱い</li>
+          </ul>
+        </div>
+        <div class="box after">
+          <div class="lbl">AFTER ― 整えた後</div>
+          <ul>
+            <li>色と光の世界観を統一（温かみ・余白・自然光）</li>
+            <li>プロフィールで「何屋・場所・こだわり・CTA」を明示</li>
+            <li>投稿を3つの型で回す（メニュー映え／空気／こだわり）</li>
+            <li>地域×ジャンル×規模でハッシュタグ設計</li>
+            <li>週3投稿＋ハイライト常設でリピートを育てる</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- profile mock -->
+    <section>
+      <div class="eyebrow">PROFILE</div>
+      <div class="h2">整えたプロフィール＆フィード</div>
+      <div class="phone">
+        <div class="ig-top"><span class="name">shiori_coffee</span><span class="dot">•••</span></div>
+        <div class="profile">
+          <div class="prow">
+            <div class="avatar"><img src="T13_images/coffee.jpg" alt=""></div>
+            <div class="stats">
+              <div><b>142</b><span>投稿</span></div>
+              <div><b>2,860</b><span>フォロワー</span></div>
+              <div><b>318</b><span>フォロー中</span></div>
+            </div>
+          </div>
+          <div class="bio">
+            <div class="bn">栞珈琲｜自家焙煎と、本のある喫茶</div>
+            <div class="muted">堺の路地裏 ｜ 毎朝焙煎 ｜ 静かに過ごす一杯を</div>
+            <div class="muted">火〜日 11:00–19:00 ／ 豆の販売あり</div>
+            <div class="link">▶ ご予約・アクセスはこちら</div>
+          </div>
+          <div class="hl">
+            <div class="h"><div class="c">🍰</div>メニュー</div>
+            <div class="h"><div class="c">📍</div>アクセス</div>
+            <div class="h"><div class="c">📖</div>季節の栞</div>
+            <div class="h"><div class="c">🫘</div>豆販売</div>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="cell"><img src="T13_images/cand08.jpg" alt=""><small>季節限定</small></div>
+          <div class="cell"><img src="T13_images/cand05.jpg" alt=""><small>お店の空気</small></div>
+          <div class="cell"><img src="T13_images/cand02.jpg" alt=""><small>焙煎</small></div>
+          <div class="cell"><img src="T13_images/bread_bake.jpg" alt=""></div>
+          <div class="cell"><img src="T13_images/cand01.jpg" alt=""></div>
+          <div class="cell"><img src="T13_images/cand04.jpg" alt=""></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- sample posts -->
+    <section>
+      <div class="eyebrow">SAMPLE POSTS</div>
+      <div class="h2">サンプル投稿 ３本</div>
+      <div class="posts">
+        <div class="post">
+          <div class="photo"><img src="T13_images/cand08.jpg" alt=""><div class="ov">季節限定</div></div>
+          <div class="pbody">
+            <div class="cap">今週の栞は、木苺のケーキ。
+甘酸っぱいラズベリーと、ほろ苦いピスタチオを重ねました。
+一口ごとに、少しずつ表情が変わります。
+―― 数量限定です。ぜひ、深煎りの珈琲と一緒に。</div>
+            <div class="tags">#栞珈琲 #堺カフェ #自家焙煎珈琲 #焼き菓子 #木苺のケーキ #季節限定スイーツ #喫茶好きな人と繋がりたい</div>
+            <div class="aim">狙い：保存＆「今週行こう」の来店動機。限定×期限で背中を押す。</div>
+          </div>
+        </div>
+        <div class="post">
+          <div class="photo"><img src="T13_images/cand05.jpg" alt=""><div class="ov">お店の空気</div></div>
+          <div class="pbody">
+            <div class="cap">雨の日の、窓際の席。
+ガラス越しに、静かに雨を眺めながらの一杯。
+本を持って、ひとりで来てくださる方が多い場所です。
+―― こんな日は、ゆっくりしていってください。</div>
+            <div class="tags">#栞珈琲 #隠れ家カフェ #ひとりカフェ #純喫茶 #雨の日カフェ #本のある暮らし #静かなカフェ #堺</div>
+            <div class="aim">狙い：世界観への共感でフォロー＆「行ってみたい」を醸成。</div>
+          </div>
+        </div>
+        <div class="post">
+          <div class="photo"><img src="T13_images/cand02.jpg" alt=""><div class="ov">こだわり</div></div>
+          <div class="pbody">
+            <div class="cap">珈琲は、毎朝この店で焙煎しています。
+その日の気温で、火の入れ方を少し変える。
+手間ですが、いちばん美味しい一杯のために。
+―― 豆の販売もはじめました。お家でも、栞珈琲の香りを。</div>
+            <div class="tags">#栞珈琲 #自家焙煎 #焙煎珈琲 #スペシャルティコーヒー #珈琲豆販売 #コーヒーのある暮らし #珈琲好きな人と繋がりたい</div>
+            <div class="aim">狙い：信頼＆豆販売への導線（客単価アップ）。</div>
+          </div>
+        </div>
+      </div>
+      <div class="note">
+        ※ 写真はイメージ（Unsplash・商用利用可の無料素材）。本番は実店舗の実写に差し替えます。<br>
+        これは制作の腕を示すための架空サンプルです。実在の店舗ではありません。
+      </div>
+    </section>
+  </div>
+</body>
+</html>
